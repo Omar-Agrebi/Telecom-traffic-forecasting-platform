@@ -1,0 +1,17 @@
+# Standard preset: all cells, hourly, 24 h horizon,
+# 28 daily origins over 2026-09-03..2026-09-30, weekly refit. Target: under about 2 h.
+name: standard
+dataset_id: builtin
+target: traffic_mb
+freq: h
+horizon: 24
+train_start: "2025-11-01"
+eval_start: "2026-09-03"
+eval_end: "2026-09-30"
+step: 24
+refit_every: 168
+preset: standard
+models: [seasonal_naive, auto_arima, auto_ets, prophet, lightgbm, xgboost, lstm, gru, nbeatsx, patchtst, chronos_bolt]
+covariates: {use: true, study: true}
+missing: seasonal
+seed: 42

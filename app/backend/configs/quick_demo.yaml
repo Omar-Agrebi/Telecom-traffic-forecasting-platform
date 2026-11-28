@@ -1,0 +1,18 @@
+# Quick demo preset: 10 cells, hourly, 24 h horizon,
+# 7 daily origins, a single fit, fast model settings. Target: under 10 min on a laptop CPU.
+name: quick_demo
+dataset_id: builtin
+target: traffic_mb
+n_cells: 10
+freq: h
+horizon: 24
+train_start: "2025-11-01"
+eval_start: "2026-09-24"
+eval_end: "2026-09-30"
+step: 24
+refit_every: 100000      # refit once
+preset: fast
+models: [seasonal_naive, auto_arima, auto_ets, prophet, lightgbm, xgboost, lstm, gru, nbeatsx, patchtst, chronos_bolt]
+covariates: {use: true, study: true}
+missing: seasonal
+seed: 42

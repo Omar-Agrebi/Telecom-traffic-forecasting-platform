@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --background: #f7f7f8;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --muted: #f1f1f3;
+  --muted-foreground: #6b6b74;
+  --border: #e3e3e7;
+  --primary: #ff7900;
+  --primary-foreground: #ffffff;
+  --primary-soft: #fff1e5;
+  --accent: #f4f4f6;
+  --destructive: #d92d20;
+  --destructive-soft: #fdecea;
+  --success: #1a8f4c;
+  --success-soft: #e6f6ec;
+  --warning: #b25e00;
+  --warning-soft: #fff4e0;
+  --info: #2463c9;
+  --info-soft: #e8f0fc;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #121214;
+  --foreground: #ececef;
+  --card: #1b1b1f;
+  --muted: #232328;
+  --muted-foreground: #9d9da6;
+  --border: #303036;
+  --primary: #ff8a1f;
+  --primary-foreground: #160a00;
+  --primary-soft: #3a2410;
+  --accent: #26262b;
+  --destructive: #f2665a;
+  --destructive-soft: #3d1a17;
+  --success: #4cc27f;
+  --success-soft: #16301f;
+  --warning: #f0a23c;
+  --warning-soft: #352712;
+  --info: #6ea0f0;
+  --info-soft: #18243a;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+* { border-color: var(--border); }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Leaflet inside cards */
+.leaflet-container { font-family: var(--font-sans); background: var(--muted); border-radius: 0.5rem; }
+.dark .leaflet-tile { filter: brightness(0.75) contrast(1.1) saturate(0.6); }
+
+/* Keyboard focus: visible ring on every interactive element that has no ring of its own */
+:where(a, button, [role="button"], [tabindex]:not([tabindex="-1"]), summary, input[type="range"]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Print / PDF: any page can be saved as PDF from the browser print dialog */
+@media print {
+  @page { margin: 12mm; }
+  aside, header, nav, [role="tablist"], [aria-label="Notifications"], .leaflet-control-container, button, .print\:hidden { display: none !important; }
+  html, body, #root { height: auto !important; background: #fff !important; color: #111 !important; }
+  :root, .dark { --background: #fff; --card: #fff; --foreground: #111; --muted: #f3f3f4; --muted-foreground: #555; --border: #d4d4d8; }
+  .dark body { background: #fff !important; }
+  main { max-width: none !important; width: 100% !important; padding: 0 !important; }
+  .flex.min-h-full { display: block !important; }
+  [class*="rounded-lg"][class*="border"], .echarts-for-react, canvas, svg { break-inside: avoid; page-break-inside: avoid; }
+  canvas, svg:not([class*="size-"]) { max-width: 100% !important; }
+  [class*="shadow"] { box-shadow: none !important; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  a { color: inherit !important; text-decoration: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

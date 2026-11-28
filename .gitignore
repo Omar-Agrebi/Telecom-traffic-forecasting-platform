@@ -1,0 +1,21 @@
+# app runtime state
+storage/
+app/.venv/
+app/frontend/node_modules/
+app/frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# large generated dataset files (re-create with generate.py)
+data/raw/
+data/cell_view/
+data/cell_view_all.parquet
+data/pilot/
+
+# local editor / OS
+.vscode/
+.idea/
+.DS_Store

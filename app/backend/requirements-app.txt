@@ -1,0 +1,33 @@
+# App environment (app/.venv, Python 3.11). Versions verified together on 2026-11-28.
+# Install:  uv venv app/.venv --python 3.11
+#           uv pip install --python app/.venv/Scripts/python.exe torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126   (or the CPU wheel)
+#           uv pip install --python app/.venv/Scripts/python.exe -r app/backend/requirements-app.txt
+# Exact transitive pins: requirements-app.lock.txt
+fastapi==0.165.0
+uvicorn[standard]
+sqlmodel==0.0.50
+pydantic==2.14.4
+pydantic-settings
+python-multipart
+sse-starlette==3.7.1
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.15.3
+pyyaml
+requests
+jinja2
+joblib
+matplotlib
+psutil
+statsforecast==2.0.2
+mlforecast==1.0.2
+neuralforecast==3.4.0
+lightgbm==4.7.0
+xgboost==3.2.0
+prophet==1.5.0
+chronos-forecasting==2.3.2
+optuna==5.1.0
+pytest
+httpx
+ruff
